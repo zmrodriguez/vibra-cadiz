@@ -3,6 +3,10 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
+use App\Http\Controllers\EventController;
+
+Route::get('/', [EventController::class, 'index'])->name('events.index');
+Route::get('/eventos/{event}', [EventController::class, 'show'])->name('events.show');
 
 // ... (debajo de las rutas existentes de Breeze)
 
