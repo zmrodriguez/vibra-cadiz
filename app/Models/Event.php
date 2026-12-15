@@ -28,4 +28,14 @@ class Event extends Model
     {
         return $this->belongsTo(User::class);
     }
+    public function tickets()
+    {
+        return $this->hasMany(Ticket::class);
+    }
+
+    public function getAvailableSeatsAttribute(): int
+    {
+        $sold = $this->tickets()->where('status', 'confirmed')->sum('quantity');
+        return max(0, $this->capacity - $sold);
+    }
 }
